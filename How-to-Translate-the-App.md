@@ -6,4 +6,4 @@ Anyone can freely contribute by [editing existing languages or adding new ones](
 
 Weblate's bot will once a day create a merge request to our source code, with your contributions, and then our development team can review and handle it.
 
-> We're especially interested in Right-To-Left languages, since those will probably require some work on our end to support properly.
+> Please be extra patient and kind if you add a Right-To-Left languages, since those will probably require some work on our end to support properly.
