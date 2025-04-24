@@ -1,3 +1,3 @@
-Welcome to the majority-judgment-offline-urn-android wiki!
+Welcome to the Majority Judgment Android Offline Urn wiki!
 
 - [How to Translate the App](./How-to-Translate-the-App)
