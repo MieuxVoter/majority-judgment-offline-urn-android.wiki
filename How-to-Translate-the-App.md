@@ -2,7 +2,7 @@
 
 The amazing *Weblate* is graciously hosting our user interface for translating the app without handling any code.
 
-Anyone can freely contribute by [editing existing languages or adding new ones](https://hosted.weblate.org/projects/majority-judgment-offline-urn-android/application/).
+Anyone can freely contribute by [editing existing languages or adding new ones](https://hosted.weblate.org/engage/majority-judgment-offline-urn-android/).
 
 Weblate's bot will once a day create a merge request to our source code, with your contributions, and then our development team can review and handle it.
 
