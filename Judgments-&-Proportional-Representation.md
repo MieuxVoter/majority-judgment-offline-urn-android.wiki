@@ -133,6 +133,7 @@ Compute the seeping amount:
 ```math
 \Delta_{ab} = \delta_{ab} \times P_b\ \ \ \ if\ \ \ \ \delta_{ab} \gt 0
 ```
+> We can see that $`\Delta_{ab} + \Delta_{ba} = 0`$, as it should to conserve merit.
 
 ---
 
