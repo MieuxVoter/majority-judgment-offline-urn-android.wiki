@@ -62,6 +62,10 @@ Let's call _`acceptation ballot`_ any ballot holding at least **one** _acceptati
 
 > Therefore, any ballot is either an _acceptation ballot_ or a _rejection ballot_.
 
+---
+![image](https://github.com/user-attachments/assets/0236da0e-d783-4562-a307-df6d15f67467)
+---
+
 Let $`\mathbb{B}_{j}^{+}`$ be the set of ballots whose highest acceptation grade (if any) was given to the candidate $`C_j`$. 
 
 Let's call them the _`favoritism ballots`_ of $`C_j`$.
@@ -85,7 +89,7 @@ Therefore, a ballot is either a _favoritism ballot_ or a _preference ballot_ of 
 P_{j} = \frac{| \mathbb{B}_{j}^{+} |}{\sum_{\forall j^{\prime}}{| \mathbb{B}_{j^{\prime}}^{+} |}}
 ```
 
-The proportions are normalized:
+The purpose of the denominator is to ensure that proportions are normalized, that is:
 
 ```math
 \sum_{\forall j}{P_{j}} = 1
@@ -118,16 +122,16 @@ Let $`\mathbb{B}_{ab^{b}}^{-}`$ be the subset of $`\mathbb{B}_{ab}^{-}`$ where $
 Compute the seeping intent:
 
 ```math
-\delta_{ab} = \frac{| \mathbb{B}_{ab^{b}}^{-} | - | \mathbb{B}_{ab^{a}}^{-} |}{n(p-1)}
+\delta_{ab} = \frac{| \mathbb{B}_{ab^{a}}^{-} | - | \mathbb{B}_{ab^{b}}^{-} |}{n(p-1)}
 ```
 
 Compute the seeping amount:
 
 ```math
-\Delta_{ab} = \delta_{ab} \times P_a\ \ \ \ if\ \ \ \ \delta \gt 0
+\Delta_{ab} = \delta_{ab} \times P_a\ \ \ \ if\ \ \ \ \delta \lt 0
 ```
 ```math
-\Delta_{ab} = \delta_{ab} \times P_b\ \ \ \ if\ \ \ \ \delta \lt 0
+\Delta_{ab} = \delta_{ab} \times P_b\ \ \ \ if\ \ \ \ \delta \gt 0
 ```
 
 ---
