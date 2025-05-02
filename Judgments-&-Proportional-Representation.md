@@ -128,10 +128,10 @@ Compute the seeping intent:
 Compute the seeping amount:
 
 ```math
-\Delta_{ab} = \delta_{ab} \times P_a\ \ \ \ if\ \ \ \ \delta \lt 0
+\Delta_{ab} = \delta_{ab} \times P_a\ \ \ \ if\ \ \ \ \delta_{ab} \lt 0
 ```
 ```math
-\Delta_{ab} = \delta_{ab} \times P_b\ \ \ \ if\ \ \ \ \delta \gt 0
+\Delta_{ab} = \delta_{ab} \times P_b\ \ \ \ if\ \ \ \ \delta_{ab} \gt 0
 ```
 
 ---
