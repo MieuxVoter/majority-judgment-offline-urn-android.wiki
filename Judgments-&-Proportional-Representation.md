@@ -1,0 +1,144 @@
+
+The point of proportional representation is to give each candidate a percentage according to their merit, so that they may split a finite resource. _(assembly seats, money, time…)_
+
+![image](https://github.com/user-attachments/assets/c546fe90-6316-4e56-baf6-12945a872f5d)
+
+## Goals
+
+- **backwards-compatible**: identity with uninominal in case of extreme polarization
+- **robust**: my "lower" judgments don't affect my favorite candidate(s) _(no "cheating" incentive)_
+- **holistic**: _(use all cast judgments, one way or another)_
+- **exact**: _(no approximation)_
+- **reproducible**: _(no random)_
+- **scalable**: _(reasonably computable for billions of judges)_
+- **simple**: _(elementary arithmetic)_
+
+## Trigger Warning
+
+The following is, as best as we could, written in natural language.
+We also provide the symbolic equivalent in the language of mathematics.
+
+But sometimes, we'll just drop a formula.  _Don't panic!_
+
+> If you know how to improve or clarify this, contributions are welcome.  :)
+
+
+## Algorithms
+
+### The MJ-Score Algorithm
+
+> TODO: explain it here, it's brillant
+
+> NOTE: this algo is isomorphic with MJ, but is neither robust nor backwards-compatible :'(
+
+### The Osmosis Algorithm
+
+Let $`n`$ be the total amount of ballots.
+Let $`\mathbb{B}`$ be the set of ballots $\beta$.
+
+```math
+\mathbb{B} = \{ \beta_i \mid i \in [\![1, n]\!] \}
+```
+```math
+n = | \mathbb{B} |
+```
+
+Let $`p`$ be the total amount of candidates.
+Let $`\{ C_{j} \mid j \in [\![1, p]\!] \}`$ be the set of candidates.
+
+
+Let's call _`acceptation threshold`_ the grade below which the judge rejects the candidate.
+
+> It usually is the grade _`Passable`_.
+
+
+Let's call _`rejection grade`_ any grade below the acceptation threshold.
+
+Conversely, let's call _`acceptation grade`_ any grade above or equal to the acceptation threshold.
+
+Let's call _`rejection ballot`_ any ballot whose grades are **all** _rejection grades_.
+
+Let's call _`acceptation ballot`_ any ballot holding at least **one** _acceptation grade_.
+
+> Therefore, any ballot is either an _acceptation ballot_ or a _rejection ballot_.
+
+Let $`\mathbb{B}_{j}^{+}`$ be the set of ballots whose highest acceptation grade (if any) was given to the candidate $`C_j`$. 
+
+Let's call them the _`favoritism ballots`_ of $`C_j`$.
+
+Conversely, let $`\mathbb{B}_{j}^{-}`$ be the set of ballots whose highest acceptation grade (if any) was **not** given to the candidate $`C_j`$.
+
+Let's call them the _`preference ballots`_ of $`C_j`$.
+
+Therefore, a ballot is either a _favoritism ballot_ or a _preference ballot_ of any given candidate.
+
+```math
+\mathbb{B}_{j}^{+} \cap \mathbb{B}_{j}^{-} = \emptyset\ \ \forall j
+```
+```math
+\mathbb{B}_{j}^{+} \cup \mathbb{B}_{j}^{-} = \mathbb{B}\ \ \forall j
+```
+
+#### Step 1: Compute initial proportions using only the favoritism ballots
+
+```math
+P_{j} = \frac{| \mathbb{B}_{j}^{+} |}{\sum_{\forall j^{\prime}}{| \mathbb{B}_{j^{\prime}}^{+} |}}
+```
+
+The proportions are normalized:
+
+```math
+\sum_{\forall j}{P_{j}} = 1
+```
+
+---
+
+![image](https://github.com/user-attachments/assets/38305b85-8d44-40d2-9b82-0e7f9449af95)
+
+---
+
+#### Step 2: For each unordered pair of candidates, compute how much of their proportion should seep from one to the other, using only the preference ballots
+
+Let $`C_a`$ and $`C_b`$ be the two candidates of a pair, with initial proportions $`P_a`$ and $`P_b`$, as computed in step $`1`$.
+
+Let $`\mathbb{B}_{ab}^{-}`$ be the subset of all ballots where neither $`C_a`$ nor $`C_b`$ has received the highest acceptation grade of the ballot.
+
+```math
+\mathbb{B}_{ab}^{-} = \mathbb{B}_{a}^{-} \cap \mathbb{B}_{b}^{-}
+```
+
+Let $`J_a^{\beta_i}`$ and $`J_b^{\beta_i}`$ be the judgments regarding respectively $`C_a`$ and $`C_b`$, in a ballot $`\beta_i`$.
+
+Let $`\mathbb{B}_{ab^{a}}^{-}`$ be the subset of $`\mathbb{B}_{ab}^{-}`$ where $`J_a^{\beta_i} > J_b^{\beta_i}`$
+
+Let $`\mathbb{B}_{ab^{b}}^{-}`$ be the subset of $`\mathbb{B}_{ab}^{-}`$ where $`J_a^{\beta_i} < J_b^{\beta_i}`$
+
+---
+
+Compute the seeping intent:
+
+```math
+\delta_{ab} = \frac{| \mathbb{B}_{ab^{b}}^{-} | - | \mathbb{B}_{ab^{a}}^{-} |}{n(p-1)}
+```
+
+Compute the seeping amount:
+
+```math
+\Delta_{ab} = \delta_{ab} \times P_a\ \ \ \ if\ \ \ \ \delta \gt 0
+```
+```math
+\Delta_{ab} = \delta_{ab} \times P_b\ \ \ \ if\ \ \ \ \delta \lt 0
+```
+
+---
+
+#### Step 3: Finally, compute the new proportions by applying the preferential osmoses
+
+```math
+P_{j}^{\prime} = P_{j} + \sum_{\forall j^{\prime} \ne j}{\Delta_{jj^{\prime}}}
+```
+
+#### Done !
+
+See the [Kotlin implementation of the algorithm](https://github.com/MieuxVoter/majority-judgment-offline-urn-android/blob/feat-proportional-representation/app/src/main/java/com/illiouchine/jm/service/OsmosisRepartitor.kt).
+
