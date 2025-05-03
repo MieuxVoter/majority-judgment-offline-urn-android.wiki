@@ -7,11 +7,11 @@ The point of proportional representation is to give each candidate a percentage 
 
 - **backwards-compatible**: identity with uninominal in case of extreme polarization
 - **robust**: my "lower" judgments don't affect my favorite candidate(s) _(no "cheating" incentive)_
-- **holistic**: _(use all cast judgments, one way or another)_
-- **exact**: _(no approximation)_
-- **reproducible**: _(no random)_
-- **scalable**: _(reasonably computable for billions of judges)_
-- **simple**: _(elementary arithmetic)_
+- **holistic**: use all cast judgments, one way or another
+- **exact**: no approximation
+- **reproducible**: no random
+- **scalable**: reasonably computable for billions of judges
+- **simple**: elementary arithmetic
 
 ## Trigger Warning
 
