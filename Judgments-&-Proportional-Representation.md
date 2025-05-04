@@ -52,9 +52,9 @@ Let's call _`acceptation threshold`_ the grade below which the judge rejects the
 > It usually is the grade _`Passable`_.
 
 
-Let's call _`rejection grade`_ any grade below the acceptation threshold.
+Let's call _`rejection grade`_ any grade below the _acceptation threshold_.
 
-Conversely, let's call _`acceptation grade`_ any grade above or equal to the acceptation threshold.
+Conversely, let's call _`acceptation grade`_ any grade above or equal to the _acceptation threshold_.
 
 Let's call _`rejection ballot`_ any ballot whose grades are **all** _rejection grades_.
 
@@ -66,27 +66,27 @@ Let's call _`acceptation ballot`_ any ballot holding at least **one** _acceptati
 ![image](https://github.com/user-attachments/assets/0236da0e-d783-4562-a307-df6d15f67467)
 ---
 
-Let $`\mathbb{B}_{j}^{+}`$ be the set of ballots whose highest acceptation grade (if any) was given to the candidate $`C_j`$. 
+Let $`\mathbb{B}_{j}^{\star}`$ be the set of ballots whose highest acceptation grade (if any) was given to the candidate $`C_j`$. 
 
 Let's call them the _`favoritism ballots`_ of $`C_j`$.
 
-Conversely, let $`\mathbb{B}_{j}^{-}`$ be the set of ballots whose highest acceptation grade (if any) was **not** given to the candidate $`C_j`$.
+Conversely, let $`\mathbb{B}_{j}^{\diamond}`$ be the set of ballots whose highest acceptation grade (if any) was **not** given to the candidate $`C_j`$.
 
 Let's call them the _`preference ballots`_ of $`C_j`$.
 
 Therefore, a ballot is either a _favoritism ballot_ or a _preference ballot_ of any given candidate.
 
 ```math
-\mathbb{B}_{j}^{+} \cap \mathbb{B}_{j}^{-} = \emptyset\ \ \forall j
+\mathbb{B}_{j}^{\star} \cap \mathbb{B}_{j}^{\diamond} = \emptyset\ \ \forall j
 ```
 ```math
-\mathbb{B}_{j}^{+} \cup \mathbb{B}_{j}^{-} = \mathbb{B}\ \ \forall j
+\mathbb{B}_{j}^{\star} \cup \mathbb{B}_{j}^{\diamond} = \mathbb{B}\ \ \forall j
 ```
 
 #### Step 1: Compute initial proportions using only the favoritism ballots
 
 ```math
-P_{j} = \frac{| \mathbb{B}_{j}^{+} |}{\sum_{\forall j^{\prime}}{| \mathbb{B}_{j^{\prime}}^{+} |}}
+P_{j} = \frac{| \mathbb{B}_{j}^{\star} |}{\sum_{\forall j^{\prime}}{| \mathbb{B}_{j^{\prime}}^{\star} |}}
 ```
 
 The purpose of the denominator is to ensure that proportions are normalized, that is:
@@ -97,7 +97,7 @@ The purpose of the denominator is to ensure that proportions are normalized, tha
 
 ---
 
-![image](https://github.com/user-attachments/assets/38305b85-8d44-40d2-9b82-0e7f9449af95)
+![grumpy cat meme](https://github.com/user-attachments/assets/38305b85-8d44-40d2-9b82-0e7f9449af95)
 
 ---
 
@@ -105,42 +105,42 @@ The purpose of the denominator is to ensure that proportions are normalized, tha
 
 Let $`C_a`$ and $`C_b`$ be the two candidates of a pair, with initial proportions $`P_a`$ and $`P_b`$, as computed in step $`1`$.
 
-Let $`\mathbb{B}_{ab}^{-}`$ be the subset of all ballots where neither $`C_a`$ nor $`C_b`$ has received the highest acceptation grade of the ballot.
+Let $`\mathbb{B}_{ab}^{\diamond}`$ be the subset of all ballots where neither $`C_a`$ nor $`C_b`$ has received the highest acceptation grade of the ballot.
 
 ```math
-\mathbb{B}_{ab}^{-} = \mathbb{B}_{a}^{-} \cap \mathbb{B}_{b}^{-}
+\mathbb{B}_{ab}^{\diamond} = \mathbb{B}_{a}^{\diamond} \cap \mathbb{B}_{b}^{\diamond}
 ```
 
 Let $`J_a^{\beta_i}`$ and $`J_b^{\beta_i}`$ be the judgments regarding respectively $`C_a`$ and $`C_b`$, in a ballot $`\beta_i`$.
 
-Let $`\mathbb{B}_{ab^{a}}^{-}`$ be the subset of $`\mathbb{B}_{ab}^{-}`$ where $`J_a^{\beta_i} > J_b^{\beta_i}`$
+Let $`\mathbb{B}_{ab}^{\diamond a}`$ be the subset of $`\mathbb{B}_{ab}^{\diamond}`$ where $`J_a^{\beta_i} > J_b^{\beta_i}`$
 
-Let $`\mathbb{B}_{ab^{b}}^{-}`$ be the subset of $`\mathbb{B}_{ab}^{-}`$ where $`J_a^{\beta_i} < J_b^{\beta_i}`$
+Let $`\mathbb{B}_{ab}^{\diamond b}`$ be the subset of $`\mathbb{B}_{ab}^{\diamond}`$ where $`J_a^{\beta_i} < J_b^{\beta_i}`$
 
 ---
 
-Compute the seeping intent:
+Compute the seeping intent from $`C_a`$ to $`C_b`$:
 
 ```math
-\delta_{ab} = \frac{| \mathbb{B}_{ab^{a}}^{-} | - | \mathbb{B}_{ab^{b}}^{-} |}{n(p-1)}
+\delta_{a→b} = \frac{| \mathbb{B}_{ab}^{\diamond b} | - | \mathbb{B}_{ab}^{\diamond a} |}{n(p-1)}
 ```
 
 Compute the seeping amount:
 
 ```math
-\Delta_{ab} = \delta_{ab} \times P_a\ \ \ \ if\ \ \ \ \delta_{ab} \lt 0
+\Delta_{a→b} = \delta_{a→b} \times P_a\ \ \ \ if\ \ \ \ \delta_{a→b} \gt 0
 ```
 ```math
-\Delta_{ab} = \delta_{ab} \times P_b\ \ \ \ if\ \ \ \ \delta_{ab} \gt 0
+\Delta_{a→b} = \delta_{a→b} \times P_b\ \ \ \ if\ \ \ \ \delta_{a→b} \lt 0
 ```
-> We can see that $`\Delta_{ab} + \Delta_{ba} = 0`$, as it should to conserve merit.
+> We can see that $`\Delta_{a→b} + \Delta_{b→a} = 0`$, as it should to conserve merit.
 
 ---
 
 #### Step 3: Finally, compute the new proportions by applying the preferential osmoses
 
 ```math
-P_{j}^{\prime} = P_{j} + \sum_{\forall j^{\prime} \ne j}{\Delta_{jj^{\prime}}}
+P_{j}^{\prime} = P_{j} + \sum_{\forall j^{\prime} \ne j}{\Delta_{j^{\prime}→j}}
 ```
 
 #### Done !
