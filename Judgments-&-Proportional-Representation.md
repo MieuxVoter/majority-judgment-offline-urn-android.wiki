@@ -9,7 +9,7 @@ The point of proportional representation is to give each candidate a percentage 
 - **robust**: my "lower" judgments don't affect my favorite candidate(s) _(no "cheating" incentive)_
 - **holistic**: use all cast judgments, one way or another
 - **exact**: no approximation
-- **reproducible**: no random
+- **deterministic**: no random
 - **scalable**: reasonably computable for billions of judges
 - **simple**: elementary arithmetic
 
