@@ -128,10 +128,10 @@ Compute the seeping intent from $`C_a`$ to $`C_b`$:
 Compute the seeping amount:
 
 ```math
-\Delta_{a→b} = \delta_{a→b} \times P_a\ \ \ \ if\ \ \ \ \delta_{a→b} \gt 0
+\Delta_{a→b} = \delta_{a→b} \times P_a\ \ \ \ \text{if}\ \ \ \ \delta_{a→b} \gt 0
 ```
 ```math
-\Delta_{a→b} = \delta_{a→b} \times P_b\ \ \ \ if\ \ \ \ \delta_{a→b} \lt 0
+\Delta_{a→b} = \delta_{a→b} \times P_b\ \ \ \ \text{if}\ \ \ \ \delta_{a→b} \lt 0
 ```
 > We can see that $`\Delta_{a→b} + \Delta_{b→a} = 0`$, as it should to conserve merit.
 
