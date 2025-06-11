@@ -27,9 +27,11 @@ But sometimes, we'll just drop a formula.  _Don't panic!_
 
 ### The MJ-Score Algorithm
 
-> TODO: explain it here, it's brillant
+> This algorithm was discovered by Marc Paraire in 2024.
 
-> NOTE: this algo is isomorphic with MJ, but is neither robust nor backwards-compatible :'(
+> *TODO:* explain it here, it's brillant.
+> 
+> *NOTE:* this algo is isomorphic with Majority Judgment, but is neither _robust to polarization_ nor _backwards-compatible_.
 
 ### The Osmosis Algorithm
 
