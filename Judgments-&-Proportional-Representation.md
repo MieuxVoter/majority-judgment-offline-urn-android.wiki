@@ -85,16 +85,16 @@ Therefore, a ballot is either a _favoritism ballot_ or a _preference ballot_ of 
 \mathbb{B}_{j}^{\star} \cup \mathbb{B}_{j}^{\diamond} = \mathbb{B}\ \ \forall j
 ```
 
-#### Step 1: Compute initial proportions using only the favoritism ballots
+#### Step 1: Compute the initial, favoritism proportions using only the favoritism ballots
 
 ```math
-P_{j} = \frac{| \mathbb{B}_{j}^{\star} |}{\sum_{\forall j^{\prime}}{| \mathbb{B}_{j^{\prime}}^{\star} |}}
+P_{j}^{\star} = \frac{| \mathbb{B}_{j}^{\star} |}{\sum_{\forall j^{\prime}}{| \mathbb{B}_{j^{\prime}}^{\star} |}}
 ```
 
 The purpose of the denominator is to ensure that proportions are normalized, that is:
 
 ```math
-\sum_{\forall j}{P_{j}} = 1
+\sum_{\forall j}{P_{j}^{\star}} = 1
 ```
 
 ---
@@ -105,7 +105,7 @@ The purpose of the denominator is to ensure that proportions are normalized, tha
 
 #### Step 2: For each unordered pair of candidates, compute how much of their proportion should seep from one to the other, using only the preference ballots
 
-Let $`C_a`$ and $`C_b`$ be the two candidates of a pair, with initial proportions $`P_a`$ and $`P_b`$, as computed in step $`1`$.
+Let $`C_a`$ and $`C_b`$ be the two candidates of a pair, with initial proportions $`P_a^{\star}`$ and $`P_b^{\star}`$, as computed in step $`1`$.
 
 Let $`\mathbb{B}_{ab}^{\diamond}`$ be the subset of all ballots where neither $`C_a`$ nor $`C_b`$ has received the highest acceptation grade of the ballot.
 
@@ -142,7 +142,7 @@ Compute the seeping amount:
 #### Step 3: Finally, compute the new proportions by applying the preferential osmoses
 
 ```math
-P_{j}^{\prime} = P_{j} + \sum_{\forall j^{\prime} \ne j}{\Delta_{j^{\prime}→j}}
+P_{j} = P_{j}^{\star} + \sum_{\forall j^{\prime} \ne j}{\Delta_{j^{\prime}→j}}
 ```
 
 #### Done !
