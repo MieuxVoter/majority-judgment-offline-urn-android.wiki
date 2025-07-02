@@ -33,7 +33,7 @@ But sometimes, we'll just drop a formula.  _Don't panic!_
 > 
 > *NOTE:* this algo is isomorphic with Majority Judgment, but is neither _robust to polarization_ nor _backwards-compatible_.
 
-### The Osmosis Algorithm
+### The Osmotic Favoritism Algorithm
 
 Let $`n`$ be the total amount of ballots.
 Let $`\mathbb{B}`$ be the set of ballots $\beta$.
@@ -100,9 +100,7 @@ The purpose of the denominator is to ensure that proportions are normalized, tha
 ```
 
 ---
-
 ![grumpy cat meme](https://github.com/user-attachments/assets/38305b85-8d44-40d2-9b82-0e7f9449af95)
-
 ---
 
 #### Step 2: For each unordered pair of candidates, compute how much of their proportion should seep from one to the other, using only the preference ballots
