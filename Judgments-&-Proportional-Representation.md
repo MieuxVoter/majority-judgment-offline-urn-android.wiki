@@ -87,7 +87,7 @@ Therefore, a ballot is either a _favoritism ballot_ or a _preference ballot_ of 
 
 #### Step 1: Compute the initial, favoritism proportions using only the favoritism ballots
 
-Let's count the _favoritism ballots_ for each candidate to establish an initial proportion :
+Let's count the _favoritism ballots_ for each candidate $`C_j`$ to establish an initial, favoritism proportion $`P_j^{\star}`$ :
 
 ```math
 P_{j}^{\star} = \frac{| \mathbb{B}_{j}^{\star} |}{\sum_{\forall j^{\prime}}{| \mathbb{B}_{j^{\prime}}^{\star} |}}
