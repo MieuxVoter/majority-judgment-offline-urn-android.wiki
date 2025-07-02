@@ -87,6 +87,8 @@ Therefore, a ballot is either a _favoritism ballot_ or a _preference ballot_ of 
 
 #### Step 1: Compute the initial, favoritism proportions using only the favoritism ballots
 
+Let's count the _favoritism ballots_ for each candidate to establish an initial proportion :
+
 ```math
 P_{j}^{\star} = \frac{| \mathbb{B}_{j}^{\star} |}{\sum_{\forall j^{\prime}}{| \mathbb{B}_{j^{\prime}}^{\star} |}}
 ```
@@ -130,10 +132,10 @@ Compute the seeping intent from $`C_a`$ to $`C_b`$:
 Compute the seeping amount:
 
 ```math
-\Delta_{a→b} = \delta_{a→b} \times P_a\ \ \ \ \text{if}\ \ \ \ \delta_{a→b} \gt 0
+\Delta_{a→b} = \delta_{a→b} \times P_{a}^{\star}\ \ \ \ \text{if}\ \ \ \ \delta_{a→b} \gt 0
 ```
 ```math
-\Delta_{a→b} = \delta_{a→b} \times P_b\ \ \ \ \text{if}\ \ \ \ \delta_{a→b} \lt 0
+\Delta_{a→b} = \delta_{a→b} \times P_{b}^{\star}\ \ \ \ \text{if}\ \ \ \ \delta_{a→b} \lt 0
 ```
 > We can see that $`\Delta_{a→b} + \Delta_{b→a} = 0`$, as it should to conserve merit.
 
