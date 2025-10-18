@@ -37,11 +37,11 @@ But sometimes, we'll just drop a formula.  _Don't panic!_
 
 #### Glossary
 
-**Voter**: Also called a Judge, this is the person who decides.
-**Candidate**: Also called a Proposal, this is what's being judged, what receives Grades emitted by Voters.
-**Grade**: One of the available Grades for the Poll, eg: Excellent, Good, To Reject…
-**Judgment**: A Grade given to a Candidate by a Voter.
-**Ballot**: The collection of Judgments emitted by a single Voter.  There should be one Judgment per Candidate.
+- **Voter**: Also called a Judge, this is the person who decides.
+- **Candidate**: Also called a Proposal, this is what's being judged, what receives Grades emitted by Voters.
+- **Grade**: One of the available Grades for the Poll, eg: Excellent, Good, To Reject…
+- **Judgment**: A Grade given to a Candidate by a Voter.
+- **Ballot**: The collection of Judgments emitted by a single Voter.  There should be one Judgment per Candidate.
 
 ---
 
