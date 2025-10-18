@@ -35,7 +35,17 @@ But sometimes, we'll just drop a formula.  _Don't panic!_
 
 ### The Osmotic Favoritism Algorithm
 
-Let $`n`$ be the total amount of ballots.
+#### Glossary
+
+**Voter**: Also called a Judge, this is the person who decides.
+**Candidate**: Also called a Proposal, this is what's being judged, what receives Grades emitted by Voters.
+**Grade**: One of the available Grades for the Poll, eg: Excellent, Good, To Reject…
+**Judgment**: A Grade given to a Candidate by a Voter.
+**Ballot**: The collection of Judgments emitted by a single Voter.  There should be one Judgment per Candidate.
+
+---
+
+Let $`n`$ be the total amount of voters, and therefore also the total amount of ballots.
 Let $`\mathbb{B}`$ be the set of ballots $\beta$.
 
 ```math
@@ -46,7 +56,7 @@ n = | \mathbb{B} |
 ```
 
 Let $`p`$ be the total amount of candidates.
-Let $`\{ C_{j} \mid j \in [\![1, p]\!] \}`$ be the set of candidates.
+Let $`\{ C_{k} \mid k \in [\![1, p]\!] \}`$ be the set of candidates.
 
 
 Let's call _`acceptation threshold`_ the grade below which the judge rejects the candidate.
@@ -68,35 +78,35 @@ Let's call _`acceptation ballot`_ any ballot holding at least **one** _acceptati
 ![image](https://github.com/user-attachments/assets/0236da0e-d783-4562-a307-df6d15f67467)
 ---
 
-Let $`\mathbb{B}_{j}^{\star}`$ be the set of ballots whose highest acceptation grade (if any) was given to the candidate $`C_j`$. 
+Let $`\mathbb{B}_{k}^{\star}`$ be the set of ballots whose highest acceptation grade (if any) was given to the candidate $`C_k`$. 
 
-Let's call them the _`favoritism ballots`_ of $`C_j`$.
+Let's call them the _`favoritism ballots`_ of $`C_k`$.
 
-Conversely, let $`\mathbb{B}_{j}^{\diamond}`$ be the set of ballots whose highest acceptation grade (if any) was **not** given to the candidate $`C_j`$.
+Conversely, let $`\mathbb{B}_{k}^{\diamond}`$ be the set of ballots whose highest acceptation grade (if any) was **not** given to the candidate $`C_k`$.
 
-Let's call them the _`preference ballots`_ of $`C_j`$.
+Let's call them the _`preference ballots`_ of $`C_k`$.
 
 Therefore, a ballot is either a _favoritism ballot_ or a _preference ballot_ of any given candidate.
 
 ```math
-\mathbb{B}_{j}^{\star} \cap \mathbb{B}_{j}^{\diamond} = \emptyset\ \ \forall j
+\mathbb{B}_{k}^{\star} \cap \mathbb{B}_{k}^{\diamond} = \emptyset\ \ \forall k
 ```
 ```math
-\mathbb{B}_{j}^{\star} \cup \mathbb{B}_{j}^{\diamond} = \mathbb{B}\ \ \forall j
+\mathbb{B}_{k}^{\star} \cup \mathbb{B}_{k}^{\diamond} = \mathbb{B}\ \ \forall k
 ```
 
 #### Step 1: Compute the initial, favoritism proportions using only the favoritism ballots
 
-Let's count the _favoritism ballots_ for each candidate $`C_j`$ to establish an initial, favoritism proportion $`P_j^{\star}`$ :
+Let's count the _favoritism ballots_ for each candidate $`C_k`$ to establish an initial, favoritism proportion $`P_{k}^{\star}`$ :
 
 ```math
-P_{j}^{\star} = \frac{| \mathbb{B}_{j}^{\star} |}{\sum_{\forall j^{\prime}}{| \mathbb{B}_{j^{\prime}}^{\star} |}}
+P_{k}^{\star} = \frac{| \mathbb{B}_{k}^{\star} |}{\sum_{\forall k^{\prime}}{| \mathbb{B}_{k^{\prime}}^{\star} |}}
 ```
 
 The purpose of the denominator is to ensure that proportions are normalized, that is:
 
 ```math
-\sum_{\forall j}{P_{j}^{\star}} = 1
+\sum_{\forall k}{P_{k}^{\star}} = 1
 ```
 
 ---
@@ -142,7 +152,7 @@ Compute the seeping amount:
 #### Step 3: Finally, compute the new proportions by applying the preferential osmoses
 
 ```math
-P_{j} = P_{j}^{\star} + \sum_{\forall j^{\prime} \ne j}{\Delta_{j^{\prime}→j}}
+P_{k} = P_{k}^{\star} + \sum_{\forall k^{\prime} \ne k}{\Delta_{k^{\prime}→k}}
 ```
 
 #### Done !
