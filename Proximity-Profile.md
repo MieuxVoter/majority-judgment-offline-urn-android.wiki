@@ -2,6 +2,12 @@
 
 For each proposal, we show its proximities with every other proposal, in the same order as they are defined.
 
+### Bar Plot & Spider Plot
+
+These two plots show the same data, but differently.
+
+> These are prototypes ; with time, hopefully, we'll streamline the proximity profile together.
+
 ### The Colored Bar
 
 The colored bar is for the proposal's **proximity with itself**, which is why its value is always $`+1`$.
