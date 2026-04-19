@@ -59,6 +59,9 @@ Regrade --> ForLoop
 
 That scalar merit value gets higher as the merit profile it is computed from gets a better ranking at Majority Judgment.
 
+The distribution of the scalar merit over all possible merit profiles looks like this:
+
+<img width="1764" height="833" alt="Screenshot_20250403_071150" src="https://github.com/user-attachments/assets/d3fd7162-bedf-45b3-b12d-488fa3501c3e" />
 
 > [!WARNING]
 > This algorithm is isomorphic with Majority Judgment, but is neither _robust to polarization_ nor _backwards-compatible_.
