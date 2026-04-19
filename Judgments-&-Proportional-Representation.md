@@ -29,9 +29,48 @@ But sometimes, we'll just drop a formula.  _Don't panic!_
 
 > This algorithm was discovered by Marc Paraire in 2024.
 
-> *TODO:* explain it here, it's brillant.
-> 
-> *NOTE:* this algo is isomorphic with Majority Judgment, but is neither _robust to polarization_ nor _backwards-compatible_.
+The idea is to compute a scalar merit value using a signed basis technique:
+
+```mermaid
+flowchart TD
+
+Score>Scalar Merit]
+Start((Start))
+ForLoop{loop once <br> per grade left <br> in the set <br> eg. 6 times }
+End((End))
+
+BaseShift[Count Amount of Judges]
+ComputeMedian[Compute Median Grade]
+ComputeDecisionScore[Compute Decision Score]
+Regrade[Regrade median <br> into current grade]
+
+Start --> ComputeMedian
+ForLoop --> |end| End
+ForLoop --> |loop| BaseShift
+End -.- |read| Score
+ComputeMedian -.- | add | Score
+ComputeMedian --> ForLoop
+ComputeDecisionScore -.- | add | Score
+ComputeDecisionScore --> Regrade
+BaseShift -.- | multiply | Score
+BaseShift --> ComputeDecisionScore
+Regrade --> ForLoop
+```
+
+That scalar merit value gets higher as the merit profile it is computed from gets a better ranking at Majority Judgment.
+
+
+> [!WARNING]
+> This algorithm is isomorphic with Majority Judgment, but is neither _robust to polarization_ nor _backwards-compatible_.
+
+The proportion $`P_i`$ a proposal $`i`$ gets is computed relatively to the scalar merits of other proposals like so:
+
+$$
+P_i = \frac{\text{Scalar Merit}_i}{\sum_{\forall j}{\text{Scalar Merit}_j}}
+$$
+
+Hence, giving the lowest grade to any proposal but my favorite will minimize the divisor and therefore will maximize the proportion my favorite gets.  _(not robust to polarization)_
+
 
 ### The Osmotic Favoritism Algorithm
 
@@ -158,4 +197,9 @@ P_{k} = P_{k}^{\star} + \sum_{\forall k^{\prime} \ne k}{\Delta_{k^{\prime}→k}}
 #### Done !
 
 See the [Kotlin implementation of the algorithm](https://github.com/MieuxVoter/majority-judgment-offline-urn-android/blob/feat-proportional-representation/app/src/main/java/com/illiouchine/jm/service/OsmosisRepartitor.kt).
+
+
+> [!WARNING]
+> This algorithm is _robust to polarization_ and _backwards-compatible_ but not _isomorphic with Majority Judgment_.
+
 
