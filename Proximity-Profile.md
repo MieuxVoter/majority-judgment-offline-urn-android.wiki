@@ -18,7 +18,7 @@ The notch is the "indistinguishable from random" proximity value for this propos
 
 ### Commutativity
 
-Since the proximity of `A` and `B` is the exact same as the proximity of `B` and `A`, information is duplicated in this plot.
+Since the proximity of `A` and `B` is the exact same as the proximity of `B` and `A`, information is duplicated in the bar plot.
 
 
 ## Definition
