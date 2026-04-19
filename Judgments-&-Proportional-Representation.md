@@ -61,7 +61,7 @@ That scalar merit value gets higher as the merit profile it is computed from get
 
 The distribution of the scalar merit over all possible merit profiles looks like this:
 
-![A plot curve descending in waves, showing the scalar merit distribution.](https://github.com/user-attachments/assets/d3fd7162-bedf-45b3-b12d-488fa3501c3e")
+![A plot curve descending in waves, showing the scalar merit distribution.](https://github.com/user-attachments/assets/d3fd7162-bedf-45b3-b12d-488fa3501c3e)
 
 > [!WARNING]
 > This algorithm is isomorphic with Majority Judgment, but is neither _robust to polarization_ nor _backwards-compatible_.
