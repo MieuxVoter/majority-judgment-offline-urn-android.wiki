@@ -1,3 +1,5 @@
+![A proximity profile bar chart example](https://github.com/user-attachments/assets/125378f1-9dde-4f4f-845e-90afdb9e7c87)
+
 ## How to Read
 
 For each proposal, we show its proximities with every other proposal, in the same order as they are defined.
