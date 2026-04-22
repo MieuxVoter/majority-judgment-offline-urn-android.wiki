@@ -1,12 +1,14 @@
 ## What
 
-Majority Judgment is a **ranking system** for polls where each **voter** gives a **grade** to each **proposal**.
+Majority Judgment is a **ranking system** for polls where each **judge** gives a **grade** to each **proposal**.
 
 
 ## How
 
 Proposals are then ranked by the grade of their median group _(aka. majority group)_.
 In case of equal majority grades, the largest of the adhesion and protestation groups is decisive.
+
+Using the median in this fashion disincentivizes polarized voting _(ie. using only extreme grades)_.
 
 
 ## Why
