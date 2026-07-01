@@ -25,9 +25,9 @@ But sometimes, we'll just drop a formula.  _Don't panic!_
 
 ## Algorithms
 
-### The MJ-Score Algorithm
+### The Scalar Merit Algorithm
 
-> This algorithm was discovered by Marc Paraire in 2024.
+> This algorithm was inspired by the works of Marc Paraire.
 
 The idea is to compute a scalar merit value using a signed basis technique:
 
@@ -75,7 +75,7 @@ $$
 Hence, giving the lowest grade to any proposal but my favorite will minimize the divisor and therefore will maximize the proportion my favorite gets.  _(not robust to polarization)_
 
 
-### The Osmotic Favoritism Algorithm
+### The Preferential Favoritism Algorithm
 
 #### Glossary
 
