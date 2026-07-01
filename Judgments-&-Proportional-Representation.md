@@ -199,7 +199,7 @@ P_{k} = P_{k}^{\star} + \sum_{\forall k^{\prime} \ne k}{\Delta_{k^{\prime}→k}}
 
 #### Done !
 
-See the [Kotlin implementation of the algorithm](https://github.com/MieuxVoter/majority-judgment-offline-urn-android/blob/main/app/src/main/java/com/illiouchine/jm/service/OsmosisRepartitor.kt).
+See the [Kotlin implementation of the algorithm](https://github.com/MieuxVoter/majority-judgment-offline-urn-android/blob/main/app/src/main/java/com/illiouchine/jm/service/PreferentialFavoritismRepartitor.kt).
 
 
 > [!WARNING]
