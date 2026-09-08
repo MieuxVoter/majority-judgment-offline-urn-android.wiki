@@ -1,3 +1,5 @@
+<img width="710" height="878" alt="opinion-profile" src="https://github.com/user-attachments/assets/0da1134e-ff10-4b43-b89a-d752b128e0e7" />
+
 The opinion profile shows the global usage of the grades across all candidates.
 
 One can think of it as the merit profile of the poll itself.
