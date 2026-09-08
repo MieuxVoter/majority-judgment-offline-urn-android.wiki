@@ -1,6 +1,6 @@
 The opinion profile shows the global usage of the grades across all candidates.
 
-We can think of it as the merit profile of the poll itself.
+One can think of it as the merit profile of the poll itself.
 
 For example, a disproportionate amount of rejection grades can mean that the pool of candidates was poorly chosen.
 
