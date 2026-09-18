@@ -43,7 +43,7 @@ $$
 > - $`0`$ is indistinguishable from random _(when both proposals are random)_
 
 
-We compute the geometrical distance like any squared deviation, using a generalization of Pythagoras' hypothenuse theorem:
+We compute the geometrical distance using a generalization of Pythagoras' hypothenuse theorem:
 
 $$
 distance = \sqrt{\sum_{\forall ballots}{{(\text{grade}_{b} - \text{grade}_{a})}^2}}
