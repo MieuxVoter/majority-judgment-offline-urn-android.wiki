@@ -30,7 +30,7 @@ Since the proximity of $`A`$ and $`B`$ is the exact same as the proximity of $`B
 
 ## Definition
 
-The proximity profile is built from the geometrical distance _(the squared deviation)_ between proposals in the n-dimensional _(and euclidean and orthonormal)_ space of the ballots.
+The proximity profile is built from the geometrical distance between proposals in the n-dimensional _(orthonormal)_ space of the ballots.
 
 $$
 proximity = (0.5 - \frac{\text{distance}}{\text{maxDistance}}) \times 2
