@@ -1,4 +1,5 @@
 The app will use the proportions from the chosen proportional algorithm to draw a weighted lottery.
+Weighing the lottery means that the higher the proportion a proposal gets, the higher its chances of being drawn are.
 
 It is especially useful for small, repeated group choices.
 
